@@ -1,8 +1,10 @@
 .hero {
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
   display: flex;
   align-items: center;
-  padding: 120px 0 80px;
+  padding: 116px 0 72px;
   position: relative;
   overflow: hidden;
 }
@@ -26,15 +28,22 @@
 
 .hero-container {
   max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
   padding: 0 24px;
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 60px;
   align-items: center;
-  width: 100%;
   position: relative;
   z-index: 1;
+}
+
+.hero-left,
+.hero-right {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 .hero-greeting {
@@ -51,9 +60,10 @@
   font-family: 'Syne', 'Poppins', sans-serif;
   font-size: clamp(2.1rem, 5.2vw, 3.7rem);
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.06;
   letter-spacing: 0.02em;
   margin-bottom: 14px;
+  max-width: 100%;
   background: linear-gradient(
     120deg,
     var(--text-primary) 15%,
@@ -66,6 +76,8 @@
   filter: drop-shadow(0 6px 24px rgba(59, 130, 246, 0.35));
   position: relative;
   display: inline-block;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .hero-name::after {
@@ -84,6 +96,7 @@
   font-weight: 600;
   color: var(--text-secondary);
   margin-bottom: 20px;
+  max-width: 100%;
 }
 
 .hero-intro {
@@ -126,7 +139,7 @@
   box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
 }
 
-/* ---- Profile ---- */
+/* ---- Profile & Liquid Glass ---- */
 .hero-right {
   display: flex;
   align-items: center;
@@ -135,7 +148,8 @@
 
 .profile-wrapper {
   position: relative;
-  width: clamp(260px, 32vw, 380px);
+  width: clamp(270px, 33vw, 395px);
+  max-width: 100%;
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
@@ -153,22 +167,100 @@
   }
 }
 
+/* Rotating liquid aura behind */
 .profile-ring {
   position: absolute;
-  inset: -18px;
+  inset: -22px;
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
-    var(--accent),
+    #60a5fa,
     var(--primary),
-    var(--accent)
+    #38bdf8,
+    var(--accent),
+    #60a5fa
   );
-  filter: blur(22px);
-  opacity: 0.55;
+  filter: blur(26px);
+  opacity: 0.6;
   animation: spin 12s linear infinite;
+  z-index: 0;
 }
 
 @keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Thick glossy liquid-glass lens shell */
+.liquid-glass-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 13px;
+  background: radial-gradient(
+      circle at 28% 22%,
+      rgba(255, 255, 255, 0.42),
+      rgba(255, 255, 255, 0.1) 36%,
+      rgba(59, 130, 246, 0.14) 68%,
+      rgba(8, 13, 26, 0.65) 100%
+    );
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 3px 8px rgba(255, 255, 255, 0.65),
+    inset 0 -7px 14px rgba(0, 0, 0, 0.65),
+    inset 0 0 24px rgba(59, 130, 246, 0.35),
+    0 20px 60px rgba(0, 0, 0, 0.55),
+    0 0 60px rgba(59, 130, 246, 0.42);
+  z-index: 2;
+}
+
+.liquid-glass-shell::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: radial-gradient(
+      circle at 28% 16%,
+      rgba(255, 255, 255, 0.58),
+      rgba(255, 255, 255, 0.1) 26%,
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 74% 86%,
+      rgba(96, 165, 250, 0.32),
+      transparent 44%
+    );
+  pointer-events: none;
+  z-index: 4;
+  mix-blend-mode: screen;
+}
+
+.glass-lens-highlight {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: conic-gradient(
+    from 120deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(96, 165, 250, 0.15) 25%,
+    rgba(59, 130, 246, 0.55) 50%,
+    rgba(255, 255, 255, 0.78) 78%,
+    rgba(255, 255, 255, 0.85)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 5;
+  animation: glassRimSpin 10s linear infinite;
+}
+
+@keyframes glassRimSpin {
   to {
     transform: rotate(360deg);
   }
@@ -180,14 +272,13 @@
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
-  border: 4px solid var(--accent);
-  box-shadow: 0 20px 60px rgba(59, 130, 246, 0.4),
-    0 0 80px rgba(59, 130, 246, 0.25);
   background: var(--card);
   z-index: 2;
+  box-shadow: inset 0 0 28px rgba(8, 13, 26, 0.55),
+    inset 0 2px 8px rgba(255, 255, 255, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.16);
 }
 
-/* Profile face visibility fix */
 .profile-image img {
   width: 100%;
   height: 100%;
@@ -199,6 +290,83 @@
 
 .profile-wrapper:hover .profile-image img {
   transform: scale(1.07);
+}
+
+.glass-reflection {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.12) 20%,
+    transparent 42%,
+    transparent 76%,
+    rgba(96, 165, 250, 0.18) 100%
+  );
+}
+
+.glass-reflection::before {
+  content: '';
+  position: absolute;
+  top: 6%;
+  left: 12%;
+  width: 46%;
+  height: 24%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.55),
+    transparent 70%
+  );
+  filter: blur(4px);
+  transform: rotate(-24deg);
+}
+
+.glass-reflection::after {
+  content: '';
+  position: absolute;
+  bottom: 8%;
+  right: 12%;
+  width: 36%;
+  height: 18%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(96, 165, 250, 0.36),
+    transparent 70%
+  );
+  filter: blur(5px);
+  transform: rotate(-24deg);
+}
+
+[data-theme='light'] .liquid-glass-shell {
+  background: radial-gradient(
+    circle at 28% 22%,
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.55) 38%,
+    rgba(191, 219, 254, 0.45) 68%,
+    rgba(148, 163, 184, 0.35) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 3px 8px rgba(255, 255, 255, 0.95),
+    inset 0 -6px 12px rgba(30, 58, 138, 0.18),
+    inset 0 0 22px rgba(37, 99, 235, 0.2),
+    0 18px 50px rgba(30, 58, 138, 0.2),
+    0 0 45px rgba(37, 99, 235, 0.24);
+}
+
+[data-theme='light'] .glass-reflection {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.16) 22%,
+    transparent 45%,
+    transparent 78%,
+    rgba(37, 99, 235, 0.14) 100%
+  );
 }
 
 /* ---- Floating tech logos ---- */
@@ -216,7 +384,7 @@
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35),
     0 0 20px rgba(59, 130, 246, 0.28);
-  z-index: 3;
+  z-index: 6;
   animation: floatLogo 5s ease-in-out infinite;
 }
 
@@ -270,63 +438,232 @@
   animation-direction: reverse;
 }
 
-/* ---- Responsive ---- */
+/* ================= RESPONSIVE MOBILE FIX ================= */
 @media (max-width: 900px) {
   .hero {
-    padding: 110px 0 70px;
+    padding: 100px 0 64px;
   }
+
   .hero-container {
-    grid-template-columns: 1fr;
-    gap: 48px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
+    padding: 0 18px;
     text-align: center;
   }
+
   .hero-left {
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
   }
-  .hero-name::after {
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .hero-intro {
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .hero-actions,
-  .hero-socials {
-    justify-content: center;
-  }
+
   .hero-right {
     order: -1;
+    justify-content: center;
   }
-  .profile-wrapper {
-    width: clamp(220px, 68vw, 300px);
-  }
-  .tech-logo {
-    width: 44px;
-    height: 44px;
-  }
-}
 
-@media (max-width: 420px) {
-  .tech-logo {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
+  /* Smaller stylish name so ANGAPPARAJ V K fits cleanly on phones */
+  .hero-name {
+    font-size: clamp(1.7rem, 7vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: 0.015em;
+    text-align: center;
+    max-width: 100%;
+    word-break: break-word;
+    overflow-wrap: anywhere;
   }
+
+  .hero-name::after {
+    width: 60px;
+    height: 3.5px;
+    margin: 10px auto 0;
+  }
+
+  .hero-role {
+    font-size: clamp(0.95rem, 4vw, 1.18rem);
+    line-height: 1.4;
+    margin-bottom: 16px;
+    padding: 0 4px;
+    text-align: center;
+  }
+
+  .hero-intro {
+    font-size: 0.93rem;
+    line-height: 1.62;
+    margin: 0 auto 24px;
+    padding: 0 4px;
+    max-width: 540px;
+    text-align: center;
+  }
+
+  .hero-actions {
+    width: 100%;
+    max-width: 320px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 22px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    padding: 12px 18px;
+    font-size: 0.9rem;
+  }
+
+  .hero-socials {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .profile-wrapper {
+    width: clamp(205px, 62vw, 280px);
+    margin: 0 auto;
+  }
+
+  .profile-ring {
+    inset: -14px;
+    filter: blur(18px);
+  }
+
+  .liquid-glass-shell {
+    padding: 10px;
+  }
+
+  .profile-image img {
+    object-position: center 10%;
+  }
+
+  /* Keep all floating tech logos inside the screen bounds */
+  .tech-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+
   .tech-logo svg {
-    width: 17px;
-    height: 17px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .tl-1 {
+    top: -4%;
+    left: 4%;
+    animation-duration: 5.5s;
+  }
+  .tl-2 {
+    top: -4%;
+    right: 4%;
+    animation-duration: 6.2s;
+  }
+  .tl-3 {
+    bottom: 10%;
+    left: -2%;
+    animation-duration: 6.8s;
+  }
+  .tl-4 {
+    bottom: 6%;
+    right: -2%;
+    animation-duration: 5.8s;
   }
   .tl-5 {
-    left: -8%;
+    top: 38%;
+    left: -5%;
+    animation-duration: 7s;
   }
   .tl-6 {
-    right: -8%;
-  }
-  .hero-actions .btn {
-    flex: 1 1 auto;
+    top: 42%;
+    right: -5%;
+    animation-duration: 6.4s;
   }
 }
 
+@media (max-width: 480px) {
+  .hero-container {
+    padding: 0 14px;
+    gap: 32px;
+  }
+
+  /* Slightly smaller again for 320px–375px phones */
+  .hero-name {
+    font-size: clamp(1.42rem, 6.4vw, 1.95rem);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+
+  .hero-name::after {
+    width: 50px;
+    height: 3px;
+    margin-top: 8px;
+  }
+
+  .hero-role {
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+  }
+
+  .hero-intro {
+    font-size: 0.88rem;
+    line-height: 1.58;
+    margin-bottom: 20px;
+  }
+
+  .hero-actions {
+    max-width: 100%;
+  }
+
+  .profile-wrapper {
+    width: clamp(195px, 60vw, 250px);
+  }
+
+  .profile-ring {
+    inset: -12px;
+  }
+
+  .liquid-glass-shell {
+    padding: 8px;
+  }
+
+  .tech-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .tech-logo svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .tl-1 {
+    top: -2%;
+    left: 2%;
+  }
+  .tl-2 {
+    top: -2%;
+    right: 2%;
+  }
+  .tl-3 {
+    bottom: 8%;
+    left: 0%;
+  }
+  .tl-4 {
+    bottom: 4%;
+    right: 0%;
+  }
+  .tl-5 {
+    top: 36%;
+    left: -3%;
+  }
+  .tl-6 {
+    top: 39%;
+    right: -3%;
+  }
+
+  .hero-socials a {
+    width: 40px;
+    height: 40px;
+  }
+}

@@ -3,6 +3,7 @@
   top: 0;
   left: 0;
   right: 0;
+  width: 100%;
   z-index: 1000;
   padding: 18px 0;
   transition: background 0.3s ease, padding 0.3s ease,
@@ -20,15 +21,15 @@
 
 .navbar-container {
   max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
 }
 
-/* Stylish AK Logo */
 .logo {
   font-family: 'Syne', 'Poppins', sans-serif;
   font-weight: 800;
@@ -40,6 +41,7 @@
   -webkit-text-fill-color: transparent;
   transition: transform 0.3s ease, filter 0.3s ease;
   flex-shrink: 0;
+  line-height: 1;
 }
 
 .logo:hover {
@@ -53,6 +55,7 @@
   justify-content: center;
   gap: 4px;
   flex: 1;
+  min-width: 0;
 }
 
 .nav-links a {
@@ -123,15 +126,45 @@
 }
 
 @media (max-width: 900px) {
+  .navbar {
+    padding: 14px 0;
+  }
+
+  .navbar.scrolled {
+    padding: 10px 0;
+  }
+
+  .navbar-container {
+    padding: 0 16px;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 1.65rem;
+  }
+
+  .navbar-actions {
+    gap: 8px;
+  }
+
+  .theme-toggle,
+  .menu-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
   .menu-btn {
     display: inline-flex;
   }
 
   .nav-links {
     position: fixed;
-    top: 74px;
-    left: 16px;
-    right: 16px;
+    top: 68px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    flex: none;
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
@@ -144,8 +177,9 @@
     opacity: 0;
     pointer-events: none;
     transition: transform 0.3s ease, opacity 0.3s ease;
-    max-height: calc(100vh - 100px);
+    max-height: calc(100vh - 90px);
     overflow-y: auto;
+    z-index: 1001;
   }
 
   .nav-links.open {
@@ -157,5 +191,22 @@
   .nav-links a {
     padding: 12px 16px;
     font-size: 0.95rem;
+    text-align: left;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar-container {
+    padding: 0 12px;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .theme-toggle,
+  .menu-btn {
+    width: 38px;
+    height: 38px;
   }
 }

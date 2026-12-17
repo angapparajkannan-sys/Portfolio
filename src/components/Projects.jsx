@@ -48,13 +48,10 @@ export default function Projects() {
   const timersRef = useRef([])
   const busyRef = useRef(false)
 
-  // Phases: idle -> falling -> shuffling -> fanning -> perfect
+  // Phases:
+  // idle -> falling -> deck-shuffle -> fanning -> perfect
   const [phase, setPhase] = useState('idle')
-
-  // deck[0] = front card, deck[1] = middle, deck[2] = back
   const [deck, setDeck] = useState([0, 1, 2])
-
-  // Fallback if screenshot file is missing
   const [imgError, setImgError] = useState({})
 
   const clearTimers = () => {
@@ -68,34 +65,37 @@ export default function Projects() {
     return id
   }
 
-  // Full sequence: 3D Shuffle -> 3D Fan -> Perfect Showcase
-  const runShuffleFanSequence = useCallback((rotateBy = 1) => {
+  // Full Deck Shuffle -> Fan -> Perfect Showcase
+  const runDeckShuffle = useCallback((rotateBy = 1) => {
     if (busyRef.current) return
     busyRef.current = true
     clearTimers()
 
-    setPhase('shuffling')
+    setPhase('deck-shuffle')
 
+    // Mid-shuffle deck cut / crossover swap
     pushTimer(() => {
       setDeck((prev) => {
         const step = ((rotateBy % prev.length) + prev.length) % prev.length
         return [...prev.slice(step), ...prev.slice(0, step)]
       })
-    }, 420)
+    }, 460)
 
+    // Fan out in 3D
     pushTimer(() => {
       setPhase('fanning')
-    }, 980)
+    }, 1050)
 
+    // Settle into clean perfect showcase
     pushTimer(() => {
       setPhase('perfect')
       pushTimer(() => {
         busyRef.current = false
-      }, 750)
-    }, 1950)
+      }, 760)
+    }, 2050)
   }, [])
 
-  // Replay full animation: Falling -> Shuffle -> Fan -> Perfect
+  // Full sequence: Fall one-by-one -> 2s -> Deck Shuffle -> Fan -> Perfect Showcase
   const replayAll = useCallback(() => {
     if (busyRef.current) return
     busyRef.current = true
@@ -104,33 +104,33 @@ export default function Projects() {
     setDeck([0, 1, 2])
     setPhase('falling')
 
-    // After 2s of falling -> 3D shuffle
+    // After 2 seconds of falling -> Deck Shuffle
     pushTimer(() => {
-      setPhase('shuffling')
+      setPhase('deck-shuffle')
     }, 2000)
 
-    // Shuffle crossover
+    // Mid-shuffle crossover
     pushTimer(() => {
       setDeck((prev) => [...prev.slice(1), ...prev.slice(0, 1)])
-    }, 2420)
+    }, 2460)
 
     // Fan out in 3D
     pushTimer(() => {
       setPhase('fanning')
-    }, 3000)
+    }, 3050)
 
-    // Perfect showcase
+    // Perfect Showcase (cards shown properly)
     pushTimer(() => {
       setPhase('perfect')
       pushTimer(() => {
         busyRef.current = false
-      }, 750)
-    }, 3950)
+      }, 760)
+    }, 4050)
   }, [])
 
   const bringToFront = (projectIndex) => {
     if (busyRef.current) return
-    if (phase !== 'shuffling' && phase !== 'fanning') return
+    if (phase !== 'deck-shuffle' && phase !== 'fanning') return
     if (deck[0] === projectIndex) return
 
     setDeck((prev) => [
@@ -161,7 +161,7 @@ export default function Projects() {
           }
         })
       },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
     )
 
     observer.observe(section)
@@ -183,18 +183,18 @@ export default function Projects() {
             <button
               type="button"
               className="btn btn-outline btn-sm"
-              onClick={() => runShuffleFanSequence(1)}
-              aria-label="3D shuffle and fan project cards"
+              onClick={() => runDeckShuffle(1)}
+              aria-label="3D deck shuffle project cards"
             >
-              <Shuffle size={15} /> Shuffle &amp; Fan
+              <Shuffle size={15} /> Deck Shuffle
             </button>
             <button
               type="button"
               className="btn btn-primary btn-sm"
               onClick={replayAll}
-              aria-label="Replay falling, shuffling and fanning animation"
+              aria-label="Replay falling, deck shuffle, fan and showcase animation"
             >
-              <RotateCcw size={15} /> Replay Animation
+              <RotateCcw size={15} /> Replay All
             </button>
           </div>
         </div>

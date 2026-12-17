@@ -29,7 +29,12 @@ export default function Hero() {
       <div className="hero-container">
         <div className="hero-left reveal">
           <p className="hero-greeting">Hello, I&apos;m</p>
-          <h1 className="hero-name">ANGAPPARAJ V K</h1>
+
+          <h1 className="hero-name">
+            <span className="hero-name-first">ANGAPPARAJ</span>
+            <span className="hero-name-last">V K</span>
+          </h1>
+
           <h2 className="hero-role">UI/UX Designer &amp; Software Developer</h2>
 
           <p className="hero-intro">
@@ -75,7 +80,6 @@ export default function Hero() {
 
         <div className="hero-right reveal">
           <div className="profile-wrapper">
-            <div className="profile-ring" aria-hidden="true" />
             <div className="profile-image">
               <img src="/profile.png" alt="Angapparaj V K" loading="eager" />
             </div>

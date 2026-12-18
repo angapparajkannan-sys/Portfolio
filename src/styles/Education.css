@@ -108,3 +108,12 @@
     height: 24px;
   }
 }
+
+.edu-percentage {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.edu-percentage strong {
+  color: var(--text-primary);
+}

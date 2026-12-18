@@ -23,6 +23,7 @@ const education = [
     institution: 'Gobi Arts and Science College',
     year: '2024 – 2027',
     desc: 'Undergraduate Degree',
+    percentage: '79.5%',
   },
 ]
 
@@ -38,25 +39,35 @@ export default function Education() {
         </div>
 
         <div className="edu-timeline">
-          {education.map(({ Icon, title, institution, year, desc }, i) => (
-            <div
-              key={title}
-              className="edu-item reveal"
-              style={{ transitionDelay: `${i * 0.12}s` }}
-            >
-              <div className="edu-node" aria-hidden="true">
-                <Icon size={14} />
-              </div>
-              <div className="edu-card">
-                <div className="edu-head">
-                  <h3>{title}</h3>
-                  <span className="edu-badge">{year}</span>
+          {education.map(
+            ({ Icon, title, institution, year, desc, percentage }, i) => (
+              <div
+                key={title}
+                className="edu-item reveal"
+                style={{ transitionDelay: `${i * 0.12}s` }}
+              >
+                <div className="edu-node" aria-hidden="true">
+                  <Icon size={14} />
                 </div>
-                <p className="edu-inst">{institution}</p>
-                <p className="edu-desc">{desc}</p>
+                <div className="edu-card">
+                  <div className="edu-head">
+                    <h3>{title}</h3>
+                    <span className="edu-badge">{year}</span>
+                  </div>
+                  <p className="edu-inst">{institution}</p>
+                  <p className="edu-desc">
+                    {desc}
+                    {percentage && (
+                      <span className="edu-percentage">
+                        {' '}
+                        • Semester Percentage: <strong>{percentage}</strong>
+                      </span>
+                    )}
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          )}
         </div>
       </div>
     </section>

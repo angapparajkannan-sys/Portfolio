@@ -7,6 +7,7 @@ import {
   MapPin,
   Shuffle,
   RotateCcw,
+  Layers,
 } from 'lucide-react'
 import '../styles/Projects.css'
 
@@ -48,9 +49,8 @@ export default function Projects() {
   const timersRef = useRef([])
   const busyRef = useRef(false)
 
-  // Phases: idle -> falling -> deck-shuffle -> fanning -> perfect
+  // Phases: idle -> falling -> deck-shuffle -> dealing -> perfect
   const [phase, setPhase] = useState('idle')
-  const [deck, setDeck] = useState([0, 1, 2])
   const [imgError, setImgError] = useState({})
 
   const clearTimers = () => {
@@ -64,7 +64,8 @@ export default function Projects() {
     return id
   }
 
-  const runDeckShuffle = useCallback((rotateBy = 1) => {
+  // Shuffle -> Deal -> Perfect
+  const runDealSequence = useCallback(() => {
     if (busyRef.current) return
     busyRef.current = true
     clearTimers()
@@ -72,62 +73,40 @@ export default function Projects() {
     setPhase('deck-shuffle')
 
     pushTimer(() => {
-      setDeck((prev) => {
-        const step = ((rotateBy % prev.length) + prev.length) % prev.length
-        return [...prev.slice(step), ...prev.slice(0, step)]
-      })
-    }, 460)
-
-    pushTimer(() => {
-      setPhase('fanning')
-    }, 1050)
+      setPhase('dealing')
+    }, 680)
 
     pushTimer(() => {
       setPhase('perfect')
       pushTimer(() => {
         busyRef.current = false
-      }, 760)
-    }, 2050)
+      }, 400)
+    }, 1850)
   }, [])
 
+  // Full replay: Fall -> Shuffle -> Deal -> Perfect
   const replayAll = useCallback(() => {
     if (busyRef.current) return
     busyRef.current = true
     clearTimers()
 
-    setDeck([0, 1, 2])
     setPhase('falling')
 
     pushTimer(() => {
       setPhase('deck-shuffle')
-    }, 2000)
+    }, 1300)
 
     pushTimer(() => {
-      setDeck((prev) => [...prev.slice(1), ...prev.slice(0, 1)])
-    }, 2460)
-
-    pushTimer(() => {
-      setPhase('fanning')
-    }, 3050)
+      setPhase('dealing')
+    }, 2100)
 
     pushTimer(() => {
       setPhase('perfect')
       pushTimer(() => {
         busyRef.current = false
-      }, 760)
-    }, 4050)
+      }, 400)
+    }, 3300)
   }, [])
-
-  const bringToFront = (projectIndex) => {
-    if (busyRef.current) return
-    if (phase !== 'deck-shuffle' && phase !== 'fanning') return
-    if (deck[0] === projectIndex) return
-
-    setDeck((prev) => [
-      projectIndex,
-      ...prev.filter((id) => id !== projectIndex),
-    ])
-  }
 
   useEffect(() => {
     const section = sectionRef.current
@@ -173,16 +152,16 @@ export default function Projects() {
             <button
               type="button"
               className="btn btn-outline btn-sm"
-              onClick={() => runDeckShuffle(1)}
-              aria-label="3D deck shuffle project cards"
+              onClick={runDealSequence}
+              aria-label="Shuffle and deal project cards"
             >
-              <Shuffle size={15} /> Deck Shuffle
+              <Layers size={15} /> Deal Cards
             </button>
             <button
               type="button"
               className="btn btn-primary btn-sm"
               onClick={replayAll}
-              aria-label="Replay falling, deck shuffle, fan and showcase animation"
+              aria-label="Replay full animation sequence"
             >
               <RotateCcw size={15} /> Replay All
             </button>
@@ -192,19 +171,14 @@ export default function Projects() {
         <div className={`projects-stage phase-${phase}`}>
           <div className="projects-deck">
             {projects.map(
-              (
-                { title, description, stack, Icon, image, github, demo },
-                i
-              ) => {
-                const slot = Math.max(0, deck.indexOf(i))
+              ({ title, description, stack, Icon, image, github, demo }, i) => {
                 const showFallback = imgError[i] || !image
 
                 return (
                   <article
                     key={title}
-                    className={`project-card pc-${i + 1} slot-${slot}`}
-                    style={{ '--i': i, '--slot': slot }}
-                    onClick={() => bringToFront(i)}
+                    className={`project-card pc-${i + 1}`}
+                    style={{ '--i': i }}
                   >
                     <div className="project-media">
                       {!showFallback ? (
@@ -229,9 +203,6 @@ export default function Projects() {
                     <div className="project-body">
                       <div className="project-title-row">
                         <h3>{title}</h3>
-                        {phase !== 'perfect' && slot === 0 && (
-                          <span className="project-front-badge">Top Card</span>
-                        )}
                       </div>
                       <p>{description}</p>
 
@@ -243,10 +214,7 @@ export default function Projects() {
                         ))}
                       </div>
 
-                      <div
-                        className="project-actions"
-                        onClick={(e) => e.stopPropagation()}
-                      >
+                      <div className="project-actions">
                         <a
                           href={github}
                           target="_blank"

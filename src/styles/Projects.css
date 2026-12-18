@@ -45,122 +45,214 @@
   transform-style: preserve-3d;
   backface-visibility: hidden;
   will-change: transform, opacity;
-  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.38s ease, box-shadow 0.35s ease, border-color 0.3s ease;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease, box-shadow 0.35s ease, border-color 0.3s ease;
 }
 
-/* ---- Phase 0: Idle (above, hidden) ---- */
+/* ---- Per-card stack / shuffle geometry (desktop) ---- */
+.project-card.pc-1 {
+  --stack-x: calc(100% + 22px);
+  --stack-y: -14px;
+  --stack-z: 0px;
+  --stack-rz: -2.5deg;
+  --stack-s: 0.97;
+  --riffle-a-x: calc(100% + 96px);
+  --riffle-a-y: -64px;
+  --riffle-a-z: 190px;
+  --riffle-a-ry: 34deg;
+  --riffle-a-rz: 8deg;
+  --riffle-a-s: 1.03;
+  --riffle-b-x: calc(100% + 6px);
+  --riffle-b-y: 26px;
+  --riffle-b-z: 110px;
+  --riffle-b-ry: -26deg;
+  --riffle-b-rz: -6deg;
+  --riffle-b-s: 1;
+  --deal-mid-x: calc(50% + 12px);
+  --deal-mid-y: -32px;
+  --deal-mid-z: 80px;
+  --deal-mid-ry: -20deg;
+  --deal-mid-rz: 2deg;
+  --deal-mid-s: 0.99;
+}
+
+.project-card.pc-2 {
+  --stack-x: 0px;
+  --stack-y: -18px;
+  --stack-z: 30px;
+  --stack-rz: 0deg;
+  --stack-s: 1;
+  --riffle-a-x: 0px;
+  --riffle-a-y: -110px;
+  --riffle-a-z: 250px;
+  --riffle-a-ry: -40deg;
+  --riffle-a-rz: -7deg;
+  --riffle-a-s: 1.05;
+  --riffle-b-x: 0px;
+  --riffle-b-y: 28px;
+  --riffle-b-z: 130px;
+  --riffle-b-ry: 34deg;
+  --riffle-b-rz: 6deg;
+  --riffle-b-s: 1;
+  --deal-mid-x: 0px;
+  --deal-mid-y: -44px;
+  --deal-mid-z: 90px;
+  --deal-mid-ry: 18deg;
+  --deal-mid-rz: 0deg;
+  --deal-mid-s: 1.01;
+}
+
+.project-card.pc-3 {
+  --stack-x: calc(-100% - 22px);
+  --stack-y: -22px;
+  --stack-z: -40px;
+  --stack-rz: 2.5deg;
+  --stack-s: 0.95;
+  --riffle-a-x: calc(-100% - 96px);
+  --riffle-a-y: -60px;
+  --riffle-a-z: 180px;
+  --riffle-a-ry: -34deg;
+  --riffle-a-rz: -8deg;
+  --riffle-a-s: 1.02;
+  --riffle-b-x: calc(-100% - 6px);
+  --riffle-b-y: 22px;
+  --riffle-b-z: 100px;
+  --riffle-b-ry: 26deg;
+  --riffle-b-rz: 6deg;
+  --riffle-b-s: 0.99;
+  --deal-mid-x: calc(-50% - 12px);
+  --deal-mid-y: -32px;
+  --deal-mid-z: 70px;
+  --deal-mid-ry: 20deg;
+  --deal-mid-rz: -2deg;
+  --deal-mid-s: 0.98;
+}
+
+/* ---- Phase 0: Idle (hidden above) ---- */
 .projects-stage.phase-idle .project-card {
   opacity: 0;
   pointer-events: none;
-  transform: translate3d(0, -380px, 240px) rotateX(55deg) scale(0.88);
+  transform: translate3d(0, -360px, 200px) rotateX(55deg) scale(0.86);
 }
 
-/* ---- Phase 1: Falling one-by-one into center stack ---- */
+/* ---- Phase 1: Fast Falling one-by-one into center stack ---- */
 .projects-stage.phase-falling .project-card {
   opacity: 1;
   pointer-events: none;
-  transition-duration: 0.42s, 0.26s, 0.32s, 0.3s;
-  transition-delay: calc(var(--i, 0) * 0.14s);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+  transition-delay: calc(var(--i, 0) * 0.09s);
+  transform: translate3d(var(--stack-x), var(--stack-y), var(--stack-z))
+    rotateZ(var(--stack-rz)) scale(var(--stack-s));
 }
 
 .projects-stage.phase-falling .project-card.pc-1 {
-  transform: translate3d(calc(100% + 22px), -14px, -20px) rotateZ(-2.5deg)
-    scale(0.97);
   z-index: 10;
 }
-
 .projects-stage.phase-falling .project-card.pc-2 {
-  transform: translate3d(0px, -18px, 30px) rotateZ(0deg) scale(1);
   z-index: 12;
 }
-
 .projects-stage.phase-falling .project-card.pc-3 {
-  transform: translate3d(calc(-100% - 22px), -22px, -40px) rotateZ(2.5deg)
-    scale(0.95);
   z-index: 11;
 }
 
-/* ---- Phase 2: 3D Deck Shuffle Crossover in center ---- */
+/* ---- Phase 2: Fast 3D Riffle Shuffle ---- */
 .projects-stage.phase-deck-shuffle .project-card {
   opacity: 1;
   pointer-events: none;
-  transition: transform 0.45s cubic-bezier(0.34, 1.38, 0.64, 1),
-    opacity 0.3s ease, box-shadow 0.35s ease;
+  animation-duration: 0.72s;
+  animation-timing-function: cubic-bezier(0.32, 0.08, 0.24, 1);
+  animation-fill-mode: both;
+  animation-name: riffleShuffle;
 }
 
 .projects-stage.phase-deck-shuffle .project-card.pc-1 {
+  animation-delay: 0s;
   z-index: 40;
-  transform: translate3d(calc(100% + 68px), -62px, 220px) rotateX(18deg)
-    rotateY(32deg) rotateZ(6deg) scale(1.02);
-  box-shadow: 0 36px 85px rgba(59, 130, 246, 0.42);
 }
-
 .projects-stage.phase-deck-shuffle .project-card.pc-2 {
+  animation-delay: 0.07s;
   z-index: 42;
-  transform: translate3d(0px, -98px, 270px) rotateX(16deg) rotateY(-36deg)
-    rotateZ(-6deg) scale(1.04);
-  box-shadow: 0 42px 92px rgba(59, 130, 246, 0.48);
 }
-
 .projects-stage.phase-deck-shuffle .project-card.pc-3 {
+  animation-delay: 0.14s;
   z-index: 41;
-  transform: translate3d(calc(-100% - 68px), -52px, 210px) rotateX(18deg)
-    rotateY(-30deg) rotateZ(-5deg) scale(1.02);
-  box-shadow: 0 36px 85px rgba(59, 130, 246, 0.42);
 }
 
-/* ---- Phase 3: Card Deal Animation (one-by-one flick to final slots) ---- */
+@keyframes riffleShuffle {
+  0% {
+    transform: translate3d(var(--stack-x), var(--stack-y), var(--stack-z))
+      rotateZ(var(--stack-rz)) scale(var(--stack-s));
+  }
+  26% {
+    transform: translate3d(
+        var(--riffle-a-x),
+        var(--riffle-a-y),
+        var(--riffle-a-z)
+      )
+      rotateX(14deg) rotateY(var(--riffle-a-ry)) rotateZ(var(--riffle-a-rz))
+      scale(var(--riffle-a-s));
+  }
+  50% {
+    transform: translate3d(
+        var(--riffle-b-x),
+        var(--riffle-b-y),
+        var(--riffle-b-z)
+      )
+      rotateX(-8deg) rotateY(var(--riffle-b-ry)) rotateZ(var(--riffle-b-rz))
+      scale(var(--riffle-b-s));
+  }
+  75% {
+    transform: translate3d(
+        var(--riffle-a-x),
+        var(--riffle-a-y),
+        var(--riffle-a-z)
+      )
+      rotateX(12deg) rotateY(var(--riffle-a-ry)) rotateZ(var(--riffle-a-rz))
+      scale(var(--riffle-a-s));
+  }
+  100% {
+    transform: translate3d(var(--stack-x), var(--stack-y), var(--stack-z))
+      rotateZ(var(--stack-rz)) scale(var(--stack-s));
+  }
+}
+
+/* ---- Phase 3: Fast Card Deal Out (flick to final slots) ---- */
 .projects-stage.phase-dealing .project-card {
   opacity: 1;
   pointer-events: none;
-  animation-duration: 0.72s;
-  animation-timing-function: cubic-bezier(0.16, 0.92, 0.28, 1);
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.18, 0.9, 0.28, 1);
   animation-fill-mode: both;
+  animation-name: dealOut;
 }
 
 .projects-stage.phase-dealing .project-card.pc-1 {
-  --from-x: calc(100% + 22px);
-  --from-y: -14px;
-  --from-ry: -52deg;
-  --from-rz: -10deg;
-  animation-name: dealOut;
   animation-delay: 0s;
 }
-
 .projects-stage.phase-dealing .project-card.pc-2 {
-  --from-x: 0px;
-  --from-y: -38px;
-  --from-ry: 14deg;
-  --from-rz: 6deg;
-  animation-name: dealOut;
-  animation-delay: 0.18s;
+  animation-delay: 0.08s;
 }
-
 .projects-stage.phase-dealing .project-card.pc-3 {
-  --from-x: calc(-100% - 22px);
-  --from-y: 12px;
-  --from-ry: 52deg;
-  --from-rz: 12deg;
-  animation-name: dealOut;
-  animation-delay: 0.36s;
+  animation-delay: 0.16s;
 }
 
 @keyframes dealOut {
   0% {
-    opacity: 0.85;
-    transform: translate3d(var(--from-x), var(--from-y), 180px)
-      rotateY(var(--from-ry)) rotateZ(var(--from-rz)) scale(0.88);
+    transform: translate3d(var(--stack-x), var(--stack-y), var(--stack-z))
+      rotateZ(var(--stack-rz)) scale(var(--stack-s));
   }
-  48% {
-    opacity: 1;
-    transform: translate3d(calc(var(--from-x) * 0.42), calc(var(--from-y) - 18px), 90px)
-      rotateY(calc(var(--from-ry) * 0.38)) rotateZ(calc(var(--from-rz) * 0.45))
-      scale(0.97);
+  45% {
+    transform: translate3d(
+        var(--deal-mid-x),
+        var(--deal-mid-y),
+        var(--deal-mid-z)
+      )
+      rotateY(var(--deal-mid-ry)) rotateZ(var(--deal-mid-rz))
+      scale(var(--deal-mid-s));
   }
   100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) rotateY(0deg) rotateZ(0deg) scale(1);
+    transform: translate3d(0, 0, 0) rotateZ(0deg) scale(1);
   }
 }
 
@@ -288,11 +380,6 @@
   .projects-deck {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .projects-stage.phase-falling .project-card.pc-3 {
-    transform: translate3d(calc(-100% - 22px), -22px, -40px) rotateZ(2.5deg)
-      scale(0.95);
-  }
 }
 
 @media (max-width: 720px) {
@@ -306,38 +393,71 @@
     max-width: 440px;
   }
 
-  .projects-stage.phase-falling .project-card.pc-1,
-  .projects-stage.phase-falling .project-card.pc-2,
-  .projects-stage.phase-falling .project-card.pc-3 {
-    transform: translate3d(0, -36px, 0) scale(0.97);
+  /* Override shuffle geometry for single-column mobile */
+  .project-card.pc-1,
+  .project-card.pc-2,
+  .project-card.pc-3 {
+    --stack-x: 0px;
+    --riffle-a-x: 0px;
+    --riffle-b-x: 0px;
+    --deal-mid-x: 0px;
   }
 
-  .projects-stage.phase-deck-shuffle .project-card.pc-1,
-  .projects-stage.phase-deck-shuffle .project-card.pc-2,
-  .projects-stage.phase-deck-shuffle .project-card.pc-3 {
-    transform: translate3d(0, -52px, 130px) rotateX(14deg)
-      rotateY(calc((var(--i, 1) - 1) * 22deg)) scale(1.02);
+  .project-card.pc-1 {
+    --stack-y: -10px;
+    --stack-z: -10px;
+    --stack-rz: -1.5deg;
+    --stack-s: 0.98;
+    --riffle-a-y: -90px;
+    --riffle-a-z: 170px;
+    --riffle-a-ry: 28deg;
+    --riffle-a-rz: 5deg;
+    --riffle-b-y: 30px;
+    --riffle-b-z: 90px;
+    --riffle-b-ry: -24deg;
+    --riffle-b-rz: -4deg;
+    --deal-mid-y: -44px;
+    --deal-mid-z: 70px;
+    --deal-mid-ry: 16deg;
+    --deal-mid-rz: 3deg;
   }
 
-  .projects-stage.phase-dealing .project-card.pc-1 {
-    --from-x: 0px;
-    --from-y: -70px;
-    --from-ry: 22deg;
-    --from-rz: -5deg;
+  .project-card.pc-2 {
+    --stack-y: -14px;
+    --stack-z: 0px;
+    --stack-rz: 0deg;
+    --stack-s: 1;
+    --riffle-a-y: -104px;
+    --riffle-a-z: 210px;
+    --riffle-a-ry: -32deg;
+    --riffle-a-rz: -5deg;
+    --riffle-b-y: 34px;
+    --riffle-b-z: 110px;
+    --riffle-b-ry: 26deg;
+    --riffle-b-rz: 4deg;
+    --deal-mid-y: -50px;
+    --deal-mid-z: 80px;
+    --deal-mid-ry: -16deg;
+    --deal-mid-rz: 0deg;
   }
 
-  .projects-stage.phase-dealing .project-card.pc-2 {
-    --from-x: 0px;
-    --from-y: -80px;
-    --from-ry: -22deg;
-    --from-rz: 5deg;
-  }
-
-  .projects-stage.phase-dealing .project-card.pc-3 {
-    --from-x: 0px;
-    --from-y: -90px;
-    --from-ry: 18deg;
-    --from-rz: -4deg;
+  .project-card.pc-3 {
+    --stack-y: -18px;
+    --stack-z: 10px;
+    --stack-rz: 1.5deg;
+    --stack-s: 0.97;
+    --riffle-a-y: -86px;
+    --riffle-a-z: 160px;
+    --riffle-a-ry: 28deg;
+    --riffle-a-rz: 5deg;
+    --riffle-b-y: 26px;
+    --riffle-b-z: 80px;
+    --riffle-b-ry: -24deg;
+    --riffle-b-rz: -4deg;
+    --deal-mid-y: -42px;
+    --deal-mid-z: 60px;
+    --deal-mid-ry: 16deg;
+    --deal-mid-rz: -3deg;
   }
 }
 

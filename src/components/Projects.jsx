@@ -14,8 +14,8 @@ const projects = [
   {
     title: 'On Duty Request and Approval System',
     description:
-      'A web-based On Duty (OD) management system with role-based access where students apply for OD requests, track pending/approved/rejected status, and staff review and approve them.',
-    stack: ['HTML5', 'CSS3', 'JavaScript', 'Django', 'MySQL'],
+      'A cross-platform On Duty (OD) request and approval system with role-based access where students apply for OD, track pending/approved/rejected status, and staff review and approve requests.',
+    stack: ['React Native', 'JavaScript', 'Django', 'Python', 'MySQL'],
     Icon: ClipboardCheck,
     image: '/projects/od-system.png',
     github: 'https://github.com/angapparajkannan-sys',
@@ -25,7 +25,7 @@ const projects = [
     title: 'Travel Loop',
     description:
       'Traveloop – a modern travel planning dashboard to track estimated budgets, upcoming trips, and recent trip itineraries like Paris, Tokyo, and Bali with a clean responsive UI.',
-    stack: ['React.js', 'JavaScript', 'CSS3', 'Node.js'],
+    stack: ['React.js', 'JavaScript', 'CSS3', 'Django', 'Python'],
     Icon: MapPin,
     image: '/projects/traveloop.png',
     github: 'https://github.com/angapparajkannan-sys',
@@ -35,7 +35,7 @@ const projects = [
     title: 'Code Quest',
     description:
       'A gamified coding practice dashboard with problems solved, total points, submission tracking, daily streaks, language unlock status, and progress overview.',
-    stack: ['React.js', 'JavaScript', 'CSS3', 'Node.js'],
+    stack: ['React.js', 'JavaScript', 'CSS3', 'Django', 'Python'],
     Icon: Code2,
     image: '/projects/codequest.png',
     github: 'https://github.com/angapparajkannan-sys',
@@ -48,8 +48,7 @@ export default function Projects() {
   const timersRef = useRef([])
   const busyRef = useRef(false)
 
-  // Phases:
-  // idle -> falling -> deck-shuffle -> fanning -> perfect
+  // Phases: idle -> falling -> deck-shuffle -> fanning -> perfect
   const [phase, setPhase] = useState('idle')
   const [deck, setDeck] = useState([0, 1, 2])
   const [imgError, setImgError] = useState({})
@@ -65,7 +64,6 @@ export default function Projects() {
     return id
   }
 
-  // Full Deck Shuffle -> Fan -> Perfect Showcase
   const runDeckShuffle = useCallback((rotateBy = 1) => {
     if (busyRef.current) return
     busyRef.current = true
@@ -73,7 +71,6 @@ export default function Projects() {
 
     setPhase('deck-shuffle')
 
-    // Mid-shuffle deck cut / crossover swap
     pushTimer(() => {
       setDeck((prev) => {
         const step = ((rotateBy % prev.length) + prev.length) % prev.length
@@ -81,12 +78,10 @@ export default function Projects() {
       })
     }, 460)
 
-    // Fan out in 3D
     pushTimer(() => {
       setPhase('fanning')
     }, 1050)
 
-    // Settle into clean perfect showcase
     pushTimer(() => {
       setPhase('perfect')
       pushTimer(() => {
@@ -95,7 +90,6 @@ export default function Projects() {
     }, 2050)
   }, [])
 
-  // Full sequence: Fall one-by-one -> 2s -> Deck Shuffle -> Fan -> Perfect Showcase
   const replayAll = useCallback(() => {
     if (busyRef.current) return
     busyRef.current = true
@@ -104,22 +98,18 @@ export default function Projects() {
     setDeck([0, 1, 2])
     setPhase('falling')
 
-    // After 2 seconds of falling -> Deck Shuffle
     pushTimer(() => {
       setPhase('deck-shuffle')
     }, 2000)
 
-    // Mid-shuffle crossover
     pushTimer(() => {
       setDeck((prev) => [...prev.slice(1), ...prev.slice(0, 1)])
     }, 2460)
 
-    // Fan out in 3D
     pushTimer(() => {
       setPhase('fanning')
     }, 3050)
 
-    // Perfect Showcase (cards shown properly)
     pushTimer(() => {
       setPhase('perfect')
       pushTimer(() => {

@@ -55,7 +55,7 @@
   margin-bottom: 8px;
 }
 
-/* ===== EXACT 2-LINE NAME: ANGAPPARAJ / V K ===== */
+/* ===== EXACT 2-LINE NAME WITH CHANGING COLORS ANIMATION ===== */
 .hero-name {
   font-family: 'Syne', 'Poppins', sans-serif;
   font-weight: 800;
@@ -67,7 +67,7 @@
   align-items: flex-start;
   position: relative;
   max-width: 100%;
-  filter: drop-shadow(0 6px 24px rgba(59, 130, 246, 0.35));
+  filter: drop-shadow(0 6px 24px rgba(59, 130, 246, 0.32));
 }
 
 .hero-name-first,
@@ -75,14 +75,33 @@
   display: block;
   white-space: nowrap;
   background: linear-gradient(
-    120deg,
-    var(--text-primary) 15%,
-    var(--accent) 58%,
-    #60a5fa 100%
+    90deg,
+    #f8fafc 0%,
+    #60a5fa 18%,
+    #38bdf8 36%,
+    #818cf8 54%,
+    #c084fc 72%,
+    #3b82f6 88%,
+    #f8fafc 100%
   );
+  background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: nameColorShift 6s linear infinite;
+}
+
+.hero-name-last {
+  animation-delay: -1.5s;
+}
+
+@keyframes nameColorShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 300% 50%;
+  }
 }
 
 .hero-name-first {
@@ -105,6 +124,7 @@
   background: linear-gradient(90deg, var(--accent), transparent);
 }
 
+/* ===== TYPING ANIMATION ROLE ===== */
 .hero-role {
   font-family: 'Space Grotesk', 'Poppins', sans-serif;
   font-size: clamp(1.05rem, 2vw, 1.35rem);
@@ -112,6 +132,43 @@
   color: var(--text-secondary);
   margin-bottom: 20px;
   max-width: 100%;
+  min-height: 1.6em;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero-role-text {
+  background: linear-gradient(
+    90deg,
+    var(--text-primary),
+    var(--accent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-role-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.15em;
+  margin-left: 5px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+  animation: cursorBlink 0.85s steps(1) infinite;
+}
+
+@keyframes cursorBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
 
 .hero-intro {
@@ -322,7 +379,9 @@
     font-size: clamp(0.94rem, 3.8vw, 1.15rem);
     line-height: 1.4;
     margin-bottom: 14px;
+    justify-content: center;
     text-align: center;
+    min-height: 1.5em;
   }
 
   .hero-intro {
@@ -447,5 +506,20 @@
   .hero-socials a {
     width: 40px;
     height: 40px;
+  }
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-name-first,
+  .hero-name-last {
+    animation: none !important;
+    background: var(--text-primary);
+    -webkit-text-fill-color: var(--text-primary);
+  }
+
+  .hero-role-cursor {
+    animation: none !important;
+    display: none;
   }
 }

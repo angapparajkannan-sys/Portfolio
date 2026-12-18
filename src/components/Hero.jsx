@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Github, Linkedin, Mail, Download, ArrowRight } from 'lucide-react'
 import {
   SiJavascript,
@@ -19,8 +20,57 @@ const techLogos = [
   { Icon: SiGit, name: 'Git', color: '#F05032', cls: 'tl-6' },
 ]
 
+const ROLES = [
+  'UI/UX Designer & Software Developer',
+  'Full Stack Developer',
+  'React Native Developer',
+  'UI/UX Designer',
+]
+
 export default function Hero() {
   const ref = useReveal()
+
+  const [roleText, setRoleText] = useState('')
+  const [roleIndex, setRoleIndex] = useState(0)
+  const [isDeleting, setIsDeleting] = useState(false)
+
+  useEffect(() => {
+    const reduceMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (reduceMotion) {
+      setRoleText(ROLES[0])
+      return
+    }
+
+    const currentRole = ROLES[roleIndex]
+    let timeout
+
+    if (!isDeleting) {
+      if (roleText.length < currentRole.length) {
+        timeout = setTimeout(() => {
+          setRoleText(currentRole.slice(0, roleText.length + 1))
+        }, 70)
+      } else {
+        // Pause when full role is typed
+        timeout = setTimeout(() => {
+          setIsDeleting(true)
+        }, 1800)
+      }
+    } else {
+      if (roleText.length > 0) {
+        timeout = setTimeout(() => {
+          setRoleText(currentRole.slice(0, roleText.length - 1))
+        }, 38)
+      } else {
+        setIsDeleting(false)
+        setRoleIndex((prev) => (prev + 1) % ROLES.length)
+      }
+    }
+
+    return () => clearTimeout(timeout)
+  }, [roleText, isDeleting, roleIndex])
 
   return (
     <section id="home" className="hero" ref={ref}>
@@ -35,7 +85,15 @@ export default function Hero() {
             <span className="hero-name-last">V K</span>
           </h1>
 
-          <h2 className="hero-role">UI/UX Designer &amp; Software Developer</h2>
+          <h2
+            className="hero-role"
+            aria-label="UI/UX Designer and Software Developer"
+          >
+            <span className="hero-role-text" aria-hidden="true">
+              {roleText}
+            </span>
+            <span className="hero-role-cursor" aria-hidden="true" />
+          </h2>
 
           <p className="hero-intro">
             I&apos;m a passionate Computer Science student and aspiring Full Stack

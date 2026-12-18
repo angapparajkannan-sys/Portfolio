@@ -5,8 +5,8 @@ import {
   ClipboardCheck,
   Code2,
   MapPin,
-  Shuffle,
   RotateCcw,
+  Sparkles,
 } from 'lucide-react'
 import '../styles/Projects.css'
 
@@ -48,7 +48,7 @@ export default function Projects() {
   const timersRef = useRef([])
   const busyRef = useRef(false)
 
-  // Phases: idle -> falling -> deck-shuffle -> dealing -> perfect
+  // Phases: idle -> falling -> unstacking -> perfect
   const [phase, setPhase] = useState('idle')
   const [imgError, setImgError] = useState({})
 
@@ -63,47 +63,28 @@ export default function Projects() {
     return id
   }
 
-  const runSequence = useCallback((withFall = true) => {
+  const runSequence = useCallback(() => {
     if (busyRef.current) return
     busyRef.current = true
     clearTimers()
 
-    if (withFall) {
-      // 1. Fast one-by-one fall into center stack (~0.52s)
-      setPhase('falling')
+    // 1. Falling playing cards into a deck stack
+    setPhase('falling')
 
-      // 2. Fast 3D riffle shuffle (~0.86s)
-      pushTimer(() => {
-        setPhase('deck-shuffle')
-      }, 560)
+    // 2. Smooth unstack and glide into aligned showcase
+    // Last card falls at 0.32s delay + 0.72s fall = ~1.04s; hold 0.5s -> 1550ms
+    pushTimer(() => {
+      setPhase('unstacking')
+    }, 1550)
 
-      // 3. Fast card deal out to final slots (~0.56s)
+    // 3. Final ready state (hover interactions active)
+    // Unstack takes 0.85s + 0.16s stagger = ~1.01s -> 2650ms
+    pushTimer(() => {
+      setPhase('perfect')
       pushTimer(() => {
-        setPhase('dealing')
-      }, 1460)
-
-      // 4. Perfect showcase
-      pushTimer(() => {
-        setPhase('perfect')
-        pushTimer(() => {
-          busyRef.current = false
-        }, 300)
-      }, 2060)
-    } else {
-      // Direct shuffle -> deal -> perfect (~1.5s)
-      setPhase('deck-shuffle')
-
-      pushTimer(() => {
-        setPhase('dealing')
-      }, 900)
-
-      pushTimer(() => {
-        setPhase('perfect')
-        pushTimer(() => {
-          busyRef.current = false
-        }, 300)
-      }, 1500)
-    }
+        busyRef.current = false
+      }, 260)
+    }, 2650)
   }, [])
 
   useEffect(() => {
@@ -123,7 +104,7 @@ export default function Projects() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            runSequence(true)
+            runSequence()
             observer.unobserve(entry.target)
           }
         })
@@ -149,19 +130,11 @@ export default function Projects() {
           <div className="projects-controls">
             <button
               type="button"
-              className="btn btn-outline btn-sm"
-              onClick={() => runSequence(false)}
-              aria-label="Run 3D card shuffle and deal animation"
-            >
-              <Shuffle size={15} /> Shuffle Cards
-            </button>
-            <button
-              type="button"
               className="btn btn-primary btn-sm"
-              onClick={() => runSequence(true)}
-              aria-label="Replay full animation sequence"
+              onClick={runSequence}
+              aria-label="Replay falling playing cards animation"
             >
-              <RotateCcw size={15} /> Replay All
+              <Sparkles size={15} /> Replay Fall &amp; Show
             </button>
           </div>
         </div>

@@ -6,7 +6,7 @@ import {
   Code2,
   MapPin,
   RotateCcw,
-  Sparkles,
+  Layers,
 } from 'lucide-react'
 import '../styles/Projects.css'
 
@@ -48,7 +48,7 @@ export default function Projects() {
   const timersRef = useRef([])
   const busyRef = useRef(false)
 
-  // Phases: idle -> falling -> unstacking -> perfect
+  // Phases: idle -> stack-drop -> expanding -> perfect
   const [phase, setPhase] = useState('idle')
   const [imgError, setImgError] = useState({})
 
@@ -68,23 +68,21 @@ export default function Projects() {
     busyRef.current = true
     clearTimers()
 
-    // 1. Falling playing cards into a deck stack
-    setPhase('falling')
+    // 1. Cards drop one-by-one into a centered 3D stack
+    setPhase('stack-drop')
 
-    // 2. Smooth unstack and glide into aligned showcase
-    // Last card falls at 0.32s delay + 0.72s fall = ~1.04s; hold 0.5s -> 1550ms
+    // 2. After stack settles -> smoothly expand/glide into aligned showcase
     pushTimer(() => {
-      setPhase('unstacking')
-    }, 1550)
+      setPhase('expanding')
+    }, 1450)
 
-    // 3. Final ready state (hover interactions active)
-    // Unstack takes 0.85s + 0.16s stagger = ~1.01s -> 2650ms
+    // 3. Showcase ready & interactive
     pushTimer(() => {
       setPhase('perfect')
       pushTimer(() => {
         busyRef.current = false
       }, 260)
-    }, 2650)
+    }, 2350)
   }, [])
 
   useEffect(() => {
@@ -132,9 +130,10 @@ export default function Projects() {
               type="button"
               className="btn btn-primary btn-sm"
               onClick={runSequence}
-              aria-label="Replay falling playing cards animation"
+              aria-label="Replay card stack drop animation"
             >
-              <Sparkles size={15} /> Replay Fall &amp; Show
+              <Layers size={15} /> Replay Stack Drop
+              <RotateCcw size={14} />
             </button>
           </div>
         </div>

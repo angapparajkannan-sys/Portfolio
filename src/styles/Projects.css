@@ -1,21 +1,25 @@
+/* ================= PROJECTS – RESPONSIVE 3D FAN / STACK DROP ================= */
 .projects {
   overflow: hidden;
+  width: 100%;
+  max-width: 100%;
 }
 
 .projects-controls {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
-  margin-top: 20px;
+  gap: 10px;
+  margin-top: 18px;
 }
 
+/* ---- Stage & Deck ---- */
 .projects-stage {
   position: relative;
   width: 100%;
   max-width: 100%;
   padding: 26px 8px 28px;
-  overflow: hidden;
+  overflow-x: clip;
   --fan-x: clamp(44px, 12.5vw, 180px);
   --fan-y: clamp(8px, 2vw, 22px);
   --fan-rot: clamp(7.5deg, 2.2vw, 12deg);
@@ -29,6 +33,7 @@
   place-items: center;
 }
 
+/* ---- Base Project Card ---- */
 .project-card {
   grid-area: 1 / 1;
   position: relative;
@@ -69,13 +74,14 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(8, 13, 26, 0.26);
+  background: rgba(8, 13, 26, 0.28);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.42s ease;
   z-index: 4;
 }
 
+/* ---- Phase: Reset / Idle ---- */
 .projects-stage.phase-reset .project-card,
 .projects-stage.phase-idle .project-card {
   opacity: 0;
@@ -87,6 +93,7 @@
   transition: none !important;
 }
 
+/* ---- Phase: Drop ---- */
 .projects-stage.phase-drop .project-card {
   opacity: 1;
   pointer-events: none;
@@ -97,6 +104,7 @@
   z-index: calc(10 - var(--i, 0));
 }
 
+/* ---- Phase: Fan / Ready ---- */
 .projects-stage.mode-fan.phase-fan .project-card,
 .projects-stage.mode-fan.phase-ready .project-card {
   opacity: 1;
@@ -110,6 +118,7 @@
   transition-delay: 0ms;
 }
 
+/* Center card */
 .projects-stage.mode-fan.phase-fan .project-card.slot-0,
 .projects-stage.mode-fan.phase-ready .project-card.slot-0 {
   z-index: 30;
@@ -125,6 +134,7 @@
   opacity: 0;
 }
 
+/* Left card */
 .projects-stage.mode-fan.phase-fan .project-card.slot-1,
 .projects-stage.mode-fan.phase-ready .project-card.slot-1 {
   z-index: 20;
@@ -138,6 +148,7 @@
   opacity: 1;
 }
 
+/* Right card */
 .projects-stage.mode-fan.phase-fan .project-card.slot-2,
 .projects-stage.mode-fan.phase-ready .project-card.slot-2 {
   z-index: 20;
@@ -155,6 +166,7 @@
   transform: translate3d(0px, -8px, 0px) rotateZ(0deg) scale(1.015);
 }
 
+/* ---- Grid Mode ---- */
 .projects-stage.mode-grid .projects-deck {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -187,17 +199,18 @@
     0 0 28px rgba(59, 130, 246, 0.24);
 }
 
+/* ---- Fan Controls ---- */
 .fan-controls {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  margin-top: 24px;
+  gap: 14px;
+  margin-top: 22px;
 }
 
 .fan-nav-btn {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1px solid var(--glass-pill-border);
   background: var(--glass-pill-bg);
@@ -236,6 +249,7 @@
   background: var(--accent);
 }
 
+/* ---- Media / Screenshot ---- */
 .project-media {
   position: relative;
   width: 100%;
@@ -243,6 +257,7 @@
   background: rgba(8, 13, 26, 0.35);
   overflow: hidden;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
 }
 
 .project-screenshot {
@@ -260,12 +275,12 @@
 
 .project-media-tag {
   position: absolute;
-  left: 12px;
-  bottom: 12px;
+  left: 10px;
+  bottom: 10px;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  padding: 5px 10px;
+  padding: 4px 9px;
   border-radius: 999px;
   color: #fff;
   background: rgba(8, 13, 26, 0.62);
@@ -282,17 +297,19 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   color: var(--text-secondary);
-  font-size: 0.82rem;
-  padding: 20px;
+  font-size: 0.8rem;
+  padding: 16px;
 }
 
+/* ---- Body ---- */
 .project-body {
   padding: 22px;
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0;
 }
 
 .project-title-row {
@@ -347,42 +364,222 @@
   gap: 8px;
 }
 
+/* ================= TABLET ================= */
 @media (max-width: 980px) {
   .projects-stage.mode-grid .projects-deck {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* ================= MOBILE FIX (320px – 720px) ================= */
 @media (max-width: 720px) {
+  .projects {
+    padding: 64px 0;
+  }
+
   .projects-stage {
-    --fan-x: clamp(36px, 11vw, 76px);
-    --fan-y: clamp(8px, 2.2vw, 16px);
-    --fan-rot: clamp(7deg, 2.4vw, 11deg);
-    padding: 20px 4px 24px;
+    perspective: 1100px;
+    padding: 14px 12px 18px;
+    --fan-x: clamp(12px, 4.2vw, 22px);
+    --fan-y: 10px;
+    --fan-rot: 5deg;
   }
+
   .project-card {
-    width: clamp(220px, 68vw, 310px);
+    width: min(84vw, 320px);
+    max-width: calc(100vw - 36px);
+    border-radius: 20px;
   }
+
+  /* Compact media so full card fits on mobile screen */
+  .project-media {
+    aspect-ratio: 16 / 9;
+    height: 136px;
+  }
+
+  .project-media-tag {
+    left: 8px;
+    bottom: 8px;
+    font-size: 0.6rem;
+    padding: 3px 8px;
+  }
+
+  .project-body {
+    padding: 14px 15px 15px;
+  }
+
+  .project-title-row {
+    margin-bottom: 6px;
+    align-items: center;
+  }
+
+  .project-body h3 {
+    font-size: 0.96rem;
+    line-height: 1.25;
+  }
+
+  .project-front-badge {
+    font-size: 0.56rem;
+    padding: 2px 7px;
+  }
+
+  /* Clamp description to 3 lines so card height stays compact */
+  .project-body > p {
+    font-size: 0.81rem;
+    line-height: 1.44;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .project-stack-tags {
+    gap: 5px;
+    margin-bottom: 11px;
+  }
+
+  .project-stack-tags .chip-sm {
+    padding: 3px 8px;
+    font-size: 0.67rem;
+  }
+
+  /* Keep GitHub + Live Demo on one clean row */
+  .project-actions {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  .project-actions .btn-sm {
+    padding: 7px 10px;
+    font-size: 0.75rem;
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .project-actions .btn-sm svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  /* Tighten side cards on mobile so they stay inside screen pixels */
+  .projects-stage.phase-drop .project-card {
+    transform: translate3d(0px, calc((var(--i, 0) - 1) * -6px), 0px)
+      rotateX(0deg) rotateZ(0deg) scale(0.96);
+  }
+
+  .projects-stage.mode-fan.phase-fan .project-card.slot-1,
+  .projects-stage.mode-fan.phase-ready .project-card.slot-1 {
+    transform: translate3d(calc(var(--fan-x) * -1), var(--fan-y), 0px)
+      rotateZ(calc(var(--fan-rot) * -1)) scale(0.86);
+    opacity: 0.82;
+  }
+
+  .projects-stage.mode-fan.phase-fan .project-card.slot-2,
+  .projects-stage.mode-fan.phase-ready .project-card.slot-2 {
+    transform: translate3d(var(--fan-x), var(--fan-y), 0px)
+      rotateZ(var(--fan-rot)) scale(0.86);
+    opacity: 0.82;
+  }
+
+  .projects-stage.mode-fan.phase-fan .project-card.slot-1::after,
+  .projects-stage.mode-fan.phase-ready .project-card.slot-1::after,
+  .projects-stage.mode-fan.phase-fan .project-card.slot-2::after,
+  .projects-stage.mode-fan.phase-ready .project-card.slot-2::after {
+    opacity: 0.85;
+    background: rgba(8, 13, 26, 0.55);
+  }
+
+  .projects-stage.mode-fan.phase-ready .project-card.slot-0:hover,
+  .projects-stage.mode-fan.phase-ready .project-card.slot-1:hover,
+  .projects-stage.mode-fan.phase-ready .project-card.slot-2:hover {
+    transform: translate3d(var(--fan-x), var(--fan-y), 0px)
+      rotateZ(var(--fan-rot)) scale(0.86);
+  }
+
+  .projects-stage.mode-fan.phase-ready .project-card.slot-0:hover {
+    transform: translate3d(0px, -4px, 0px) rotateZ(0deg) scale(1);
+  }
+
+  .projects-stage.mode-fan.phase-ready .project-card.slot-1:hover {
+    transform: translate3d(calc(var(--fan-x) * -1), var(--fan-y), 0px)
+      rotateZ(calc(var(--fan-rot) * -1)) scale(0.86);
+  }
+
+  .fan-controls {
+    margin-top: 14px;
+    gap: 12px;
+  }
+
+  .fan-nav-btn {
+    width: 36px;
+    height: 36px;
+  }
+
   .projects-stage.mode-grid .projects-deck {
     grid-template-columns: 1fr;
-    gap: 18px;
-    max-width: 440px;
+    gap: 16px;
+    max-width: 360px;
   }
-  .project-body {
-    padding: 18px;
+
+  .projects-stage.mode-grid .project-card {
+    width: 100%;
+    max-width: 100%;
   }
 }
 
-@media (max-width: 380px) {
+/* ================= EXTRA SMALL PHONES (<= 390px) ================= */
+@media (max-width: 390px) {
   .projects-stage {
-    --fan-x: clamp(30px, 10vw, 52px);
-    --fan-rot: 7deg;
+    padding: 12px 8px 16px;
+    --fan-x: 10px;
+    --fan-y: 8px;
+    --fan-rot: 4deg;
   }
+
   .project-card {
-    width: clamp(200px, 66vw, 260px);
+    width: min(86vw, 292px);
+    max-width: calc(100vw - 28px);
+    border-radius: 18px;
+  }
+
+  .project-media {
+    height: 118px;
+  }
+
+  .project-body {
+    padding: 12px 13px 13px;
+  }
+
+  .project-body h3 {
+    font-size: 0.89rem;
+  }
+
+  .project-body > p {
+    font-size: 0.76rem;
+    line-height: 1.42;
+    -webkit-line-clamp: 3;
+  }
+
+  .project-stack-tags .chip-sm {
+    padding: 2px 7px;
+    font-size: 0.62rem;
+  }
+
+  .project-actions .btn-sm {
+    padding: 6px 8px;
+    font-size: 0.7rem;
+  }
+
+  .project-actions .btn-sm svg {
+    width: 13px;
+    height: 13px;
   }
 }
 
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .project-card {
     transition: none !important;

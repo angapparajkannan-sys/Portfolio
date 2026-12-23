@@ -10,210 +10,239 @@
   margin-top: 20px;
 }
 
-/* ---- 3D Stage & Deck ---- */
 .projects-stage {
   position: relative;
   width: 100%;
-  perspective: 1800px;
-  perspective-origin: 50% 42%;
-  padding: 34px 0 40px;
+  max-width: 100%;
+  padding: 26px 8px 28px;
+  overflow: hidden;
+  --fan-x: clamp(44px, 12.5vw, 180px);
+  --fan-y: clamp(8px, 2vw, 22px);
+  --fan-rot: clamp(7.5deg, 2.2vw, 12deg);
 }
 
 .projects-deck {
   position: relative;
   width: 100%;
-  max-width: 1200px;
   margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.project-card {
+  grid-area: 1 / 1;
+  position: relative;
+  width: clamp(240px, 62vw, 520px);
+  max-width: calc(100vw - 24px);
+  display: flex;
+  flex-direction: column;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--glass-shadow);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  transform-origin: 50% 85%;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.42s ease, box-shadow 0.42s ease, background 0.35s ease;
+  cursor: pointer;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--glass-rim);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 13, 26, 0.26);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.42s ease;
+  z-index: 4;
+}
+
+.projects-stage.phase-reset .project-card,
+.projects-stage.phase-idle .project-card {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, -460px, 0) rotateX(45deg) scale(0.92);
+}
+
+.projects-stage.phase-reset .project-card {
+  transition: none !important;
+}
+
+.projects-stage.phase-drop .project-card {
+  opacity: 1;
+  pointer-events: none;
+  transition-duration: 0.42s, 0.24s, 0.35s, 0.3s;
+  transition-delay: calc(var(--i, 0) * 90ms);
+  transform: translate3d(0px, calc((var(--i, 0) - 1) * -8px), 0px)
+    rotateX(0deg) rotateZ(0deg) scale(0.97);
+  z-index: calc(10 - var(--i, 0));
+}
+
+.projects-stage.mode-fan.phase-fan .project-card,
+.projects-stage.mode-fan.phase-ready .project-card {
+  opacity: 1;
+}
+
+.projects-stage.mode-fan.phase-fan .project-card {
+  transition-delay: calc(var(--slot, 0) * 55ms);
+}
+
+.projects-stage.mode-fan.phase-ready .project-card {
+  transition-delay: 0ms;
+}
+
+.projects-stage.mode-fan.phase-fan .project-card.slot-0,
+.projects-stage.mode-fan.phase-ready .project-card.slot-0 {
+  z-index: 30;
+  opacity: 1;
+  transform: translate3d(0px, 0px, 0px) rotateZ(0deg) scale(1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 26px 68px rgba(0, 0, 0, 0.52),
+    0 0 42px rgba(59, 130, 246, 0.3);
+}
+
+.projects-stage.mode-fan.phase-fan .project-card.slot-0::after,
+.projects-stage.mode-fan.phase-ready .project-card.slot-0::after {
+  opacity: 0;
+}
+
+.projects-stage.mode-fan.phase-fan .project-card.slot-1,
+.projects-stage.mode-fan.phase-ready .project-card.slot-1 {
+  z-index: 20;
+  opacity: 0.94;
+  transform: translate3d(calc(var(--fan-x) * -1), var(--fan-y), 0px)
+    rotateZ(calc(var(--fan-rot) * -1)) scale(0.92);
+}
+
+.projects-stage.mode-fan.phase-fan .project-card.slot-1::after,
+.projects-stage.mode-fan.phase-ready .project-card.slot-1::after {
+  opacity: 1;
+}
+
+.projects-stage.mode-fan.phase-fan .project-card.slot-2,
+.projects-stage.mode-fan.phase-ready .project-card.slot-2 {
+  z-index: 20;
+  opacity: 0.94;
+  transform: translate3d(var(--fan-x), var(--fan-y), 0px)
+    rotateZ(var(--fan-rot)) scale(0.92);
+}
+
+.projects-stage.mode-fan.phase-fan .project-card.slot-2::after,
+.projects-stage.mode-fan.phase-ready .project-card.slot-2::after {
+  opacity: 1;
+}
+
+.projects-stage.mode-fan.phase-ready .project-card.slot-0:hover {
+  transform: translate3d(0px, -8px, 0px) rotateZ(0deg) scale(1.015);
+}
+
+.projects-stage.mode-grid .projects-deck {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
   align-items: stretch;
-  transform-style: preserve-3d;
+  place-items: stretch;
+  max-width: 1200px;
 }
 
-/* ---- Base Project Card ---- */
-.project-card {
-  position: relative;
+.projects-stage.mode-grid .project-card {
+  grid-area: auto;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  will-change: transform, opacity, box-shadow;
-  transition: transform 0.35s ease, box-shadow 0.35s ease,
-    border-color 0.3s ease;
-}
-
-/* ===== Stack-Drop Geometry (Desktop 3-column) ===== */
-.project-card.pc-1 {
-  --center-x: calc(100% + 22px);
-  --stack-y: 8px;
-  --stack-z: 52px;
-  --stack-rz: -2.2deg;
-  --stack-s: 0.99;
-  --drop-x: -70px;
-  --drop-ry: 24deg;
-  --drop-rz: -18deg;
-  --expand-ry: -18deg;
-  --z-stack: 10;
-}
-
-.project-card.pc-2 {
-  --center-x: 0px;
-  --stack-y: -6px;
-  --stack-z: 0px;
-  --stack-rz: 1.4deg;
-  --stack-s: 0.96;
-  --drop-x: 40px;
-  --drop-ry: -28deg;
-  --drop-rz: 16deg;
-  --expand-ry: 0deg;
-  --z-stack: 14;
-}
-
-.project-card.pc-3 {
-  --center-x: calc(-100% - 22px);
-  --stack-y: -20px;
-  --stack-z: -52px;
-  --stack-rz: -0.8deg;
-  --stack-s: 0.93;
-  --drop-x: 85px;
-  --drop-ry: 26deg;
-  --drop-rz: -14deg;
-  --expand-ry: 18deg;
-  --z-stack: 12;
-}
-
-/* ---- Phase 0: Idle (waiting above viewport) ---- */
-.projects-stage.phase-idle .project-card {
-  opacity: 0;
-  pointer-events: none;
-  transform: translate3d(var(--center-x), -540px, 260px) rotateX(68deg)
-    rotateZ(-14deg) scale(0.92);
-}
-
-/* ---- Phase 1: Card Stack Drop (drop one by one into 3D deck stack) ---- */
-.projects-stage.phase-stack-drop .project-card {
-  opacity: 0;
-  pointer-events: none;
-  z-index: var(--z-stack);
-  animation-name: stackDrop;
-  animation-duration: 0.52s;
-  animation-timing-function: cubic-bezier(0.24, 0.82, 0.32, 1);
-  animation-fill-mode: forwards;
-  animation-delay: calc(var(--i, 0) * 0.15s);
-}
-
-@keyframes stackDrop {
-  0% {
-    opacity: 0;
-    transform: translate3d(
-        calc(var(--center-x) + var(--drop-x)),
-        -540px,
-        280px
-      )
-      rotateX(66deg) rotateY(var(--drop-ry)) rotateZ(var(--drop-rz)) scale(1.05);
-    box-shadow: 0 55px 100px rgba(0, 0, 0, 0.55),
-      0 0 45px rgba(59, 130, 246, 0.45);
-  }
-  14% {
-    opacity: 1;
-  }
-  68% {
-    transform: translate3d(var(--center-x), calc(var(--stack-y) + 14px), 12px)
-      rotateX(-8deg) rotateY(0deg)
-      rotateZ(calc(var(--stack-rz) + 2deg)) scale(1.01);
-    box-shadow: 0 32px 70px rgba(0, 0, 0, 0.48),
-      0 0 30px rgba(59, 130, 246, 0.32);
-  }
-  84% {
-    transform: translate3d(var(--center-x), calc(var(--stack-y) - 8px), 4px)
-      rotateX(3deg) rotateY(0deg)
-      rotateZ(calc(var(--stack-rz) - 1deg)) scale(0.99);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(var(--center-x), var(--stack-y), var(--stack-z))
-      rotateX(4deg) rotateY(0deg) rotateZ(var(--stack-rz))
-      scale(var(--stack-s));
-    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45),
-      0 0 24px rgba(59, 130, 246, 0.24);
-  }
-}
-
-/* ---- Phase 2: Smooth Stack Expand (deck glides into final slots) ---- */
-.projects-stage.phase-expanding .project-card {
-  opacity: 1;
-  pointer-events: none;
-  animation-name: stackExpand;
-  animation-duration: 0.82s;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  animation-fill-mode: forwards;
-  animation-delay: calc(var(--i, 0) * 0.07s);
-}
-
-@keyframes stackExpand {
-  0% {
-    z-index: var(--z-stack);
-    transform: translate3d(var(--center-x), var(--stack-y), var(--stack-z))
-      rotateX(4deg) rotateY(0deg) rotateZ(var(--stack-rz))
-      scale(var(--stack-s));
-  }
-  42% {
-    z-index: 20;
-    transform: translate3d(
-        calc(var(--center-x) * 0.42),
-        calc(var(--stack-y) - 34px),
-        90px
-      )
-      rotateX(-6deg) rotateY(var(--expand-ry)) rotateZ(0deg) scale(1.02);
-    box-shadow: 0 36px 80px rgba(0, 0, 0, 0.45),
-      0 0 38px rgba(59, 130, 246, 0.34);
-  }
-  100% {
-    z-index: 1;
-    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg)
-      scale(1);
-    box-shadow: var(--shadow);
-  }
-}
-
-/* ---- Phase 3: Perfect Showcase (aligned, readable, interactive) ---- */
-.projects-stage.phase-perfect {
-  perspective: none;
-  padding: 20px 0 8px;
-}
-
-.projects-stage.phase-perfect .project-card {
-  opacity: 1;
+  max-width: 100%;
+  transform: none !important;
+  opacity: 1 !important;
+  cursor: default;
   z-index: 1;
-  animation: none;
-  transform: none;
-  border-color: var(--border);
-  box-shadow: var(--shadow);
-  transition: transform 0.3s ease, box-shadow 0.3s ease,
-    border-color 0.3s ease;
+  transition-delay: 0ms !important;
 }
 
-.projects-stage.phase-perfect .project-card:hover {
-  transform: translateY(-8px);
+.projects-stage.mode-grid .project-card::after {
+  opacity: 0 !important;
+}
+
+.projects-stage.mode-grid .project-card:hover {
+  transform: translateY(-6px) !important;
+  background: var(--glass-bg-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 22px 54px rgba(0, 0, 0, 0.48),
+    0 0 28px rgba(59, 130, 246, 0.24);
+}
+
+.fan-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.fan-nav-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-pill-border);
+  background: var(--glass-pill-bg);
+  color: var(--text-primary);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.fan-nav-btn:hover {
   border-color: var(--accent);
-  box-shadow: 0 22px 54px rgba(59, 130, 246, 0.32);
+  color: var(--accent);
+  transform: scale(1.06);
 }
 
-/* ---- Project Media / Screenshot ---- */
+.fan-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.fan-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--border);
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.fan-dot.active {
+  width: 24px;
+  background: var(--accent);
+}
+
 .project-media {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  background: linear-gradient(135deg, var(--bg-secondary), var(--card));
+  background: rgba(8, 13, 26, 0.35);
   overflow: hidden;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .project-screenshot {
@@ -221,12 +250,12 @@
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  transition: transform 0.5s ease;
+  transition: transform 0.45s ease;
   display: block;
 }
 
 .project-card:hover .project-screenshot {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .project-media-tag {
@@ -236,14 +265,13 @@
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.4px;
   padding: 5px 10px;
-  border-radius: 8px;
+  border-radius: 999px;
   color: #fff;
-  background: rgba(8, 13, 26, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(8, 13, 26, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   pointer-events: none;
 }
 
@@ -257,11 +285,9 @@
   gap: 10px;
   color: var(--text-secondary);
   font-size: 0.82rem;
-  text-align: center;
   padding: 20px;
 }
 
-/* ---- Card Body ---- */
 .project-body {
   padding: 22px;
   display: flex;
@@ -281,6 +307,24 @@
   font-size: 1.08rem;
   line-height: 1.32;
   margin-bottom: 0;
+}
+
+.project-front-badge {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: #93c5fd;
+  background: var(--glass-pill-bg);
+  border: 1px solid var(--glass-pill-border);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+[data-theme='light'] .project-front-badge {
+  color: #1e3a8a;
 }
 
 .project-body > p {
@@ -303,74 +347,44 @@
   gap: 8px;
 }
 
-/* ================= RESPONSIVE ================= */
 @media (max-width: 980px) {
-  .projects-deck {
-    grid-template-columns: 1fr;
-    max-width: 460px;
-    gap: 18px;
-  }
-
-  /* Single-column stack geometry */
-  .project-card.pc-1,
-  .project-card.pc-2,
-  .project-card.pc-3 {
-    --center-x: 0px;
-  }
-
-  .project-card.pc-1 {
-    --stack-y: 6px;
-    --stack-z: 44px;
-    --stack-rz: -1.8deg;
-    --stack-s: 0.98;
-    --drop-x: -40px;
-    --drop-ry: 18deg;
-    --drop-rz: -12deg;
-    --expand-ry: -10deg;
-  }
-
-  .project-card.pc-2 {
-    --stack-y: -8px;
-    --stack-z: 0px;
-    --stack-rz: 1.4deg;
-    --stack-s: 0.95;
-    --drop-x: 28px;
-    --drop-ry: -20deg;
-    --drop-rz: 10deg;
-    --expand-ry: 0deg;
-  }
-
-  .project-card.pc-3 {
-    --stack-y: -22px;
-    --stack-z: -44px;
-    --stack-rz: -0.8deg;
-    --stack-s: 0.92;
-    --drop-x: 44px;
-    --drop-ry: 20deg;
-    --drop-rz: -10deg;
-    --expand-ry: 10deg;
+  .projects-stage.mode-grid .projects-deck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 720px) {
   .projects-stage {
-    perspective: 1200px;
+    --fan-x: clamp(36px, 11vw, 76px);
+    --fan-y: clamp(8px, 2.2vw, 16px);
+    --fan-rot: clamp(7deg, 2.4vw, 11deg);
+    padding: 20px 4px 24px;
   }
-
-  .projects-deck {
-    max-width: 100%;
-    gap: 16px;
+  .project-card {
+    width: clamp(220px, 68vw, 310px);
   }
-
+  .projects-stage.mode-grid .projects-deck {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    max-width: 440px;
+  }
   .project-body {
     padding: 18px;
   }
 }
 
-/* Reduced motion accessibility */
+@media (max-width: 380px) {
+  .projects-stage {
+    --fan-x: clamp(30px, 10vw, 52px);
+    --fan-rot: 7deg;
+  }
+  .project-card {
+    width: clamp(200px, 66vw, 260px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .project-card {
     transition: none !important;
-    animation: none !important;
   }
 }

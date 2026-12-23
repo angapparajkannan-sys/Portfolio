@@ -32,6 +32,13 @@ export default function Education() {
 
   return (
     <section id="education" className="section education" ref={ref}>
+      {/* Ambient color orbs behind the glass so backdrop blur refracts color in both themes */}
+      <div className="edu-ambient" aria-hidden="true">
+        <span className="edu-orb edu-orb-1" />
+        <span className="edu-orb edu-orb-2" />
+        <span className="edu-orb edu-orb-3" />
+      </div>
+
       <div className="container">
         <div className="section-head reveal">
           <span className="section-tag">My Journey</span>
@@ -47,23 +54,29 @@ export default function Education() {
                 style={{ transitionDelay: `${i * 0.12}s` }}
               >
                 <div className="edu-node" aria-hidden="true">
-                  <Icon size={14} />
-                </div>
-                <div className="edu-card">
-                  <div className="edu-head">
-                    <h3>{title}</h3>
-                    <span className="edu-badge">{year}</span>
+                  <div className="edu-node-glass">
+                    <Icon size={15} />
                   </div>
-                  <p className="edu-inst">{institution}</p>
-                  <p className="edu-desc">
-                    {desc}
-                    {percentage && (
-                      <span className="edu-percentage">
-                        {' '}
-                        • Semester Percentage: <strong>{percentage}</strong>
-                      </span>
-                    )}
-                  </p>
+                </div>
+
+                <div className="edu-card">
+                  <div className="edu-card-content">
+                    <div className="edu-head">
+                      <h3>{title}</h3>
+                      <span className="edu-badge">{year}</span>
+                    </div>
+                    <p className="edu-inst">{institution}</p>
+                    <p className="edu-desc">
+                      {desc}
+                      {percentage && (
+                        <span className="edu-percentage">
+                          {' '}
+                          • Semester Percentage:{' '}
+                          <strong>{percentage}</strong>
+                        </span>
+                      )}
+                    </p>
+                  </div>
                 </div>
               </div>
             )

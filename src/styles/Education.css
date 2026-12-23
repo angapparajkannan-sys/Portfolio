@@ -1,6 +1,101 @@
+/* ================= EDUCATION – TRANSPARENT LIQUID GLASS (DARK + LIGHT) ================= */
+.education {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Ambient background orbs that give the glass something to refract */
+.edu-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.edu-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+}
+
+/* Dark theme orbs (soft deep blue/cyan) */
+.edu-orb-1 {
+  width: 360px;
+  height: 360px;
+  top: 12%;
+  left: 8%;
+  background: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.28) 0%,
+    rgba(30, 58, 138, 0.1) 55%,
+    transparent 75%
+  );
+}
+
+.edu-orb-2 {
+  width: 380px;
+  height: 380px;
+  bottom: 8%;
+  right: 6%;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.22) 0%,
+    rgba(59, 130, 246, 0.1) 55%,
+    transparent 75%
+  );
+}
+
+.edu-orb-3 {
+  width: 300px;
+  height: 300px;
+  top: 42%;
+  left: 48%;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.2) 0%,
+    transparent 72%
+  );
+}
+
+/* Light theme orbs (visible sky-blue / cyan / lavender pastel tint so glass is see-through, not flat white) */
+[data-theme='light'] .edu-orb-1 {
+  background: radial-gradient(
+    circle,
+    rgba(96, 165, 250, 0.45) 0%,
+    rgba(191, 219, 254, 0.22) 55%,
+    transparent 75%
+  );
+}
+
+[data-theme='light'] .edu-orb-2 {
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.38) 0%,
+    rgba(165, 243, 252, 0.2) 55%,
+    transparent 75%
+  );
+}
+
+[data-theme='light'] .edu-orb-3 {
+  background: radial-gradient(
+    circle,
+    rgba(129, 140, 248, 0.32) 0%,
+    rgba(224, 231, 255, 0.18) 55%,
+    transparent 72%
+  );
+}
+
+.education .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Timeline rail ---- */
 .edu-timeline {
   position: relative;
-  max-width: 780px;
+  max-width: 820px;
   margin: 0 auto;
   padding: 8px 0;
 }
@@ -9,55 +104,212 @@
   content: '';
   position: absolute;
   left: 24px;
-  top: 0;
-  bottom: 0;
+  top: 10px;
+  bottom: 10px;
   width: 2px;
-  background: linear-gradient(180deg, var(--accent), var(--primary));
-  opacity: 0.35;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(59, 130, 246, 0.55) 45%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  opacity: 0.8;
 }
 
+[data-theme='light'] .edu-timeline::before {
+  background: linear-gradient(
+    180deg,
+    rgba(148, 163, 184, 0.25) 0%,
+    rgba(37, 99, 235, 0.45) 45%,
+    rgba(148, 163, 184, 0.18) 100%
+  );
+}
+
+/* ---- Item ---- */
 .edu-item {
   position: relative;
-  padding-left: 68px;
-  margin-bottom: 26px;
+  padding-left: 70px;
+  margin-bottom: 28px;
 }
 
 .edu-item:last-child {
   margin-bottom: 0;
 }
 
+/* ---- Clear Transparent Glass Node ---- */
 .edu-node {
   position: absolute;
-  left: 12px;
-  top: 6px;
-  width: 28px;
-  height: 28px;
+  left: 6px;
+  top: 12px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  box-shadow: 0 0 0 4px var(--bg), 0 0 20px rgba(59, 130, 246, 0.4);
-  z-index: 1;
 }
 
+.edu-node-glass {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #93c5fd;
+  background: rgba(10, 16, 32, 0.42);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 16px rgba(0, 0, 0, 0.4);
+  transition: transform 0.35s ease, border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.edu-item:hover .edu-node-glass {
+  transform: scale(1.08);
+  border-color: rgba(96, 165, 250, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 0 16px rgba(59, 130, 246, 0.35);
+}
+
+[data-theme='light'] .edu-node-glass {
+  color: #1d4ed8;
+  background: rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 5px rgba(37, 99, 235, 0.14),
+    0 6px 16px rgba(30, 58, 138, 0.12);
+}
+
+[data-theme='light'] .edu-item:hover .edu-node-glass {
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: inset 0 1px 1px #ffffff,
+    0 0 16px rgba(37, 99, 235, 0.22);
+}
+
+/* ---- Clear Transparent Liquid Glass Card ---- */
 .edu-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 22px;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.3s ease, border-color 0.3s ease,
-    box-shadow 0.3s ease;
+  position: relative;
+  border-radius: 26px;
+  /* Truly clear dark glass in dark theme */
+  background: rgba(9, 14, 27, 0.26);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.03),
+    0 14px 36px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease, background 0.35s ease;
+}
+
+/* 1px masked glass rim (does not fill card) */
+.edu-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.08) 32%,
+    rgba(255, 255, 255, 0.03) 64%,
+    rgba(96, 165, 250, 0.26) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Hairline top specular line */
+.edu-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+.edu-card-content {
+  position: relative;
+  z-index: 4;
+  padding: 24px 26px;
 }
 
 .edu-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--accent);
-  box-shadow: 0 16px 40px rgba(59, 130, 246, 0.25);
+  transform: translateY(-4px);
+  background: rgba(12, 19, 36, 0.36);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    0 18px 44px rgba(0, 0, 0, 0.48),
+    0 0 22px rgba(59, 130, 246, 0.14);
 }
 
+/* ---- Light Theme: CLEAR see-through frosted glass (NOT solid white) ---- */
+[data-theme='light'] .edu-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(219, 234, 254, 0.14) 48%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 8px rgba(37, 99, 235, 0.12),
+    0 12px 32px rgba(30, 58, 138, 0.12),
+    0 2px 8px rgba(30, 58, 138, 0.06);
+}
+
+[data-theme='light'] .edu-card::before {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.28) 30%,
+    rgba(147, 197, 253, 0.22) 65%,
+    rgba(37, 99, 235, 0.28) 100%
+  );
+}
+
+[data-theme='light'] .edu-card::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.95),
+    transparent
+  );
+}
+
+[data-theme='light'] .edu-card:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(219, 234, 254, 0.2) 48%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  box-shadow: inset 0 1px 1px #ffffff,
+    inset 0 -3px 8px rgba(37, 99, 235, 0.16),
+    0 18px 42px rgba(30, 58, 138, 0.16),
+    0 0 24px rgba(37, 99, 235, 0.12);
+}
+
+/* ---- Typography ---- */
 .edu-head {
   display: flex;
   justify-content: space-between;
@@ -68,45 +320,53 @@
 }
 
 .edu-head h3 {
-  font-size: 1.08rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.14rem;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
+/* Transparent glass year pill */
 .edu-badge {
   display: inline-flex;
   align-items: center;
-  padding: 4px 12px;
+  padding: 4px 13px;
   border-radius: 999px;
-  background: rgba(59, 130, 246, 0.15);
-  color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #93c5fd;
+  background: rgba(10, 16, 32, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
   white-space: nowrap;
+}
+
+[data-theme='light'] .edu-badge {
+  color: #1e3a8a;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(191, 219, 254, 0.28) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    0 2px 8px rgba(30, 58, 138, 0.08);
 }
 
 .edu-inst {
   color: var(--text-primary);
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 0.96rem;
   margin-bottom: 6px;
-  font-size: 0.95rem;
 }
 
 .edu-desc {
   color: var(--text-secondary);
   font-size: 0.9rem;
-}
-
-@media (max-width: 520px) {
-  .edu-item {
-    padding-left: 56px;
-  }
-  .edu-timeline::before {
-    left: 18px;
-  }
-  .edu-node {
-    left: 6px;
-    width: 24px;
-    height: 24px;
-  }
+  line-height: 1.55;
 }
 
 .edu-percentage {
@@ -116,4 +376,49 @@
 
 .edu-percentage strong {
   color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 560px) {
+  .edu-timeline::before {
+    left: 17px;
+  }
+
+  .edu-item {
+    padding-left: 54px;
+    margin-bottom: 22px;
+  }
+
+  .edu-node {
+    left: 0px;
+    top: 10px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .edu-card {
+    border-radius: 20px;
+  }
+
+  .edu-card-content {
+    padding: 18px;
+  }
+
+  .edu-head h3 {
+    font-size: 1.02rem;
+  }
+
+  .edu-badge {
+    font-size: 0.74rem;
+    padding: 4px 10px;
+  }
+
+  .edu-inst {
+    font-size: 0.9rem;
+  }
+
+  .edu-desc {
+    font-size: 0.85rem;
+  }
 }

@@ -41,13 +41,13 @@ export default function Navbar({ theme, toggleTheme }) {
     setOpen(false)
     const el = document.getElementById(id)
     if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - 70
+      const top = el.getBoundingClientRect().top + window.scrollY - 76
       window.scrollTo({ top, behavior: 'smooth' })
     }
   }
 
   return (
-    <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+    <header className={`navbar ${scrolled ? 'scrolled' : ''} ${open ? 'menu-open' : ''}`}>
       <div className="navbar-container">
         <a
           href="#home"
@@ -81,12 +81,12 @@ export default function Navbar({ theme, toggleTheme }) {
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <button
-            className="menu-btn"
+            className={`menu-btn ${open ? 'open' : ''}`}
             onClick={() => setOpen((o) => !o)}
             aria-label="Toggle navigation menu"
             aria-expanded={open}
           >
-            {open ? <X size={22} /> : <Menu size={22} />}
+            {open ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>
       </div>
